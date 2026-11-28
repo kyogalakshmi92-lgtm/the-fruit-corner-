@@ -1,0 +1,1825 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>the fruit corner { fresh fruit every day )</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FAF5F2',
+              100: '#F2E6E0',
+              200: '#E5CFC6',
+            },
+            orchard: {
+              50: '#F5ECE8',
+              100: '#EAD8D0',
+              600: '#786F50',
+              700: '#582419',
+              800: '#4E1B17',
+              900: '#441015',
+            },
+            citrus: {
+              50: '#F8EFEA',
+              500: '#967F59',
+              600: '#786F50',
+            },
+            berry: {
+              50: '#F6E7E5',
+              600: '#582419',
+            },
+            palette: {
+              olive: '#786F50',
+              blush: '#C39583',
+              mahogany: '#582419',
+              bronze: '#967F59',
+              wine: '#441015',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream-50 text-[#2E1312] font-sans antialiased selection:bg-[#C39583]/35 selection:text-[#441015]">
+
+  <!-- Top Store Open/Closed & Pickup Notice Bar -->
+  <div id="topStoreBanner" class="bg-[#441015] text-cream-50 text-xs sm:text-sm py-2.5 px-4 border-b border-[#582419] transition-colors">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Prominent Store Open / Closed Badge -->
+        <span
+          id="topStoreStatusBadge"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase bg-[#786F50] text-white shadow-xs"
+        >
+          <span id="topStoreStatusDot" class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span id="topStoreStatusText">STORE OPEN</span>
+        </span>
+        <span class="font-medium tracking-wide text-[#F2E6E0]">
+          Store Pickup Only &bull; Fresh fruit stocked daily &bull; Delivery is not available right now
+        </span>
+      </div>
+      <div class="flex items-center gap-3 text-[#C39583]">
+        <a href="tel:9042589176" class="hover:text-white font-semibold transition">9042589176</a>
+        <span>|</span>
+        <a href="tel:7708583089" class="hover:text-white font-semibold transition">7708583089</a>
+        <span>|</span>
+        <button
+          type="button"
+          id="topAdminToggleBtn"
+          onclick="handleAdminHeaderClick()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#582419] hover:bg-[#786F50] text-cream-50 font-semibold text-xs border border-[#967F59]/60 transition cursor-pointer"
+        >
+          <span id="topAdminDot" class="w-2 h-2 rounded-full bg-[#C39583]"></span>
+          <span id="topAdminBtnText">Admin Edit</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Hero Banner -->
+  <header class="bg-gradient-to-br from-[#F2E6E0] via-[#FAF5F2] to-[#EAD8D0] border-b border-[#C39583]/45">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Hero Store Status Pill -->
+            <div
+              id="heroStoreStatusCard"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#786F50] text-white text-xs sm:text-sm font-extrabold tracking-wide uppercase shadow-sm"
+            >
+              <span id="heroStoreStatusDot" class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+              <span id="heroStoreStatusText">STORE OPEN NOW</span>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C39583]/30 text-[#441015] border border-[#C39583]/60 text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-[#582419]"></span>
+              SHANMUGAPURAM, TIRUVOTTIYUR
+            </div>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#441015]">
+            the fruit corner
+            <span class="block sm:inline font-sans text-lg sm:text-2xl font-medium text-[#582419] sm:ml-2">
+              { fresh fruit every day )
+            </span>
+          </h1>
+          <p id="heroStoreSubtext" class="text-sm sm:text-base text-[#582419]/90 max-w-2xl leading-relaxed">
+            Browse today's fresh fruit availability, see automatic daily fruit tips, and build your <strong class="text-[#441015]">Store Pickup</strong> list to send directly via WhatsApp.
+          </p>
+        </div>
+
+        <!-- Quick Store Actions -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="openDirectWhatsApp('919042589176')"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#582419] hover:bg-[#441015] text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+          >
+            <span>WhatsApp Order (9042589176)</span>
+          </button>
+          <a
+            href="#store-location"
+            class="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-white hover:bg-[#F2E6E0] text-[#441015] border border-[#C39583] font-semibold text-sm transition"
+          >
+            Pickup Address
+          </a>
+        </div>
+      </div>
+
+      <!-- Store Closed Alert Banner (Visible automatically whenever Store is Closed) -->
+      <div
+        id="storeClosedNoticeBanner"
+        class="hidden mt-6 bg-[#441015] text-white rounded-2xl p-4 sm:p-5 shadow-sm border border-[#C39583]/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      >
+        <div class="flex items-start gap-3">
+          <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#C39583] text-[#441015] text-xs font-extrabold uppercase tracking-wider shrink-0 mt-0.5">
+            CLOSED
+          </span>
+          <div>
+            <p class="font-bold text-sm sm:text-base">
+              The Fruit Corner is currently CLOSED for store pickup.
+            </p>
+            <p class="text-xs sm:text-sm text-[#F2E6E0] mt-0.5">
+              You can still view today's fruit prices and daily tips or message us on WhatsApp (<span class="font-semibold underline text-[#C39583]">9042589176</span>) to check next opening time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: Fruit Catalog -->
+      <section class="lg:col-span-8 space-y-6">
+
+        <!-- Section Header + Prominent Admin Edit Button -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-[#C39583]/50 shadow-xs">
+          <div>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#441015]">
+              Daily Fruit Menu
+            </h2>
+            <p class="text-xs text-[#786F50] mt-0.5">
+              Fresh stock with automatic daily rotating fruit tips &bull; <span id="adminStatusBannerText" class="font-semibold text-[#582419]">Customer View (Admin Locked)</span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="catalogAdminToggleBtn"
+              onclick="handleAdminHeaderClick()"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#582419] hover:bg-[#441015] text-white font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer"
+            >
+              <span id="catalogAdminBadge" class="px-2 py-0.5 rounded-md bg-[#C39583]/25 text-[11px] font-bold uppercase">LOCKED</span>
+              <span id="catalogAdminBtnLabel">Admin Edit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Edit Control Panel (Only visible after entering permanent password) -->
+        <div id="adminControlPanel" class="hidden bg-white p-5 rounded-2xl border-2 border-[#582419] shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#C39583]/40 pb-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#C39583]/30 text-[#441015] text-xs font-bold uppercase tracking-wider">
+                Admin Edit Unlocked
+              </span>
+              <h3 class="font-serif text-lg font-bold text-[#441015] mt-1">
+                Manage Store Status, Fruits, Photos &amp; Daily Tips
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="adminStoreStatusToggleBtn"
+                onclick="toggleStoreOpenClosed()"
+                class="px-3.5 py-2 rounded-xl bg-[#786F50] hover:bg-[#582419] text-white text-xs font-bold transition cursor-pointer shadow-xs"
+              >
+                Status: STORE OPEN (Tap to Close)
+              </button>
+              <button
+                type="button"
+                onclick="cycleDailyTipDayOffset()"
+                title="Preview tomorrow's rotating fruit tip"
+                class="px-3.5 py-2 rounded-xl bg-[#F2E6E0] hover:bg-[#C39583]/40 text-[#441015] border border-[#967F59] text-xs font-semibold transition cursor-pointer"
+              >
+                Next Day Tip Preview (<span id="tipDayOffsetLabel">Today</span>)
+              </button>
+              <button
+                type="button"
+                onclick="resetCatalogToDefaults()"
+                class="px-3.5 py-2 rounded-xl bg-[#F8EFEA] hover:bg-[#C39583]/35 text-[#582419] border border-[#967F59]/60 text-xs font-semibold transition cursor-pointer"
+              >
+                Reset Defaults
+              </button>
+              <button
+                type="button"
+                onclick="lockAdminMode()"
+                class="px-3.5 py-2 rounded-xl bg-[#441015] hover:bg-[#582419] text-white text-xs font-semibold transition cursor-pointer"
+              >
+                Lock Admin
+              </button>
+            </div>
+          </div>
+
+          <!-- Add New Fruit Form -->
+          <form onsubmit="handleAddFruit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-4">
+              <label for="newFruitName" class="block text-xs font-semibold text-[#582419] mb-1">Fruit Name</label>
+              <input
+                id="newFruitName"
+                type="text"
+                required
+                placeholder="e.g., Alphonso Mango"
+                class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-[#C39583] text-sm text-[#441015] focus:outline-none focus:ring-2 focus:ring-[#786F50]"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="newFruitNote" class="block text-xs font-semibold text-[#582419] mb-1">Short Note</label>
+              <input
+                id="newFruitNote"
+                type="text"
+                placeholder="e.g., Fresh daily stock"
+                class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-[#C39583] text-sm text-[#441015] focus:outline-none focus:ring-2 focus:ring-[#786F50]"
+              />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="newFruitOptionLabel" class="block text-xs font-semibold text-[#582419] mb-1">Pack / Weight</label>
+              <input
+                id="newFruitOptionLabel"
+                type="text"
+                required
+                value="1 kg"
+                class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-[#C39583] text-sm text-[#441015] focus:outline-none focus:ring-2 focus:ring-[#786F50]"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="newFruitPrice" class="block text-xs font-semibold text-[#582419] mb-1">Price (₹)</label>
+              <input
+                id="newFruitPrice"
+                type="number"
+                min="1"
+                required
+                placeholder="120"
+                class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-[#C39583] text-sm text-[#441015] focus:outline-none focus:ring-2 focus:ring-[#786F50]"
+              />
+            </div>
+
+            <!-- Add New Fruit Image Upload / URL + Live Preview -->
+            <div class="sm:col-span-7 space-y-1.5">
+              <label for="newFruitImageUrl" class="block text-xs font-semibold text-[#582419]">
+                Fruit Photo (Upload from Gallery OR Paste Image Link)
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="newFruitImageFile"
+                  type="file"
+                  accept="image/*"
+                  onchange="handleNewFruitFileSelect(event)"
+                  class="w-full sm:w-1/2 px-2.5 py-1.5 rounded-xl bg-cream-50 border border-[#C39583] text-xs text-[#582419] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#C39583]/35 file:text-[#441015] hover:file:bg-[#C39583]/50 cursor-pointer"
+                />
+                <input
+                  id="newFruitImageUrl"
+                  type="text"
+                  oninput="updateNewFruitImagePreview(this.value)"
+                  placeholder="Or paste image link (https://...)"
+                  class="w-full sm:w-1/2 px-3 py-2 rounded-xl bg-cream-50 border border-[#C39583] text-xs text-[#441015] focus:outline-none focus:ring-2 focus:ring-[#786F50]"
+                />
+              </div>
+              <div id="newFruitImagePreviewWrap" class="hidden items-center gap-2 pt-1">
+                <img
+                  id="newFruitImagePreviewImg"
+                  src=""
+                  alt="New fruit preview"
+                  referrerpolicy="no-referrer"
+                  class="w-12 h-12 rounded-lg object-cover border border-[#C39583] bg-cream-100"
+                />
+                <span class="text-[11px] font-medium text-[#786F50]">Photo ready to add!</span>
+              </div>
+            </div>
+
+            <div class="sm:col-span-5">
+              <label for="newFruitTips" class="block text-xs font-semibold text-[#582419] mb-1">
+                Daily Rotating Tips (one tip per line)
+              </label>
+              <textarea
+                id="newFruitTips"
+                rows="2"
+                placeholder="Tip 1 for Day 1&#10;Tip 2 for Day 2"
+                class="w-full px-3 py-1.5 rounded-xl bg-cream-50 border border-[#C39583] text-xs text-[#441015] focus:outline-none focus:ring-2 focus:ring-[#786F50]"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-12 flex justify-end">
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#582419] hover:bg-[#441015] text-white font-semibold text-sm transition cursor-pointer"
+              >
+                + Add Fruit to Menu
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="bg-white p-4 rounded-2xl border border-[#C39583]/50 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Search 26 fresh fruits (e.g., Apple, Banana, Mango, Pomegranate)..."
+                class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-cream-50 border border-[#C39583] text-sm text-[#441015] placeholder:text-[#967F59] focus:outline-none focus:ring-2 focus:ring-[#786F50] focus:border-[#786F50]"
+              />
+              <button
+                id="clearSearchBtn"
+                type="button"
+                onclick="clearSearch()"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#786F50] hover:text-[#441015] cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-filter="all"
+                onclick="setStockFilter('all')"
+                class="filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#582419] text-white transition cursor-pointer"
+              >
+                All (<span id="countAll">26</span>)
+              </button>
+              <button
+                type="button"
+                data-filter="in"
+                onclick="setStockFilter('in')"
+                class="filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-cream-100 text-[#582419] hover:bg-[#C39583]/35 transition cursor-pointer"
+              >
+                In Stock (<span id="countIn">26</span>)
+              </button>
+              <button
+                type="button"
+                data-filter="out"
+                onclick="setStockFilter('out')"
+                class="filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-cream-100 text-[#582419] hover:bg-[#C39583]/35 transition cursor-pointer"
+              >
+                Out of Stock (<span id="countOut">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#C39583]/30 text-xs text-[#786F50]">
+            <span id="helperModeText">Click <strong class="text-[#582419]">Admin Edit</strong> with your password to toggle store open/closed, update photos, edit prices, or customize daily rotating tips.</span>
+            <span id="visibleCountLabel" class="font-medium text-[#441015]">Showing 26 fruits</span>
+          </div>
+        </div>
+
+        <!-- Fruit Grid -->
+        <div id="fruitGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Cards populated by JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-[#C39583]/50 p-10 text-center space-y-3">
+          <p class="font-serif text-xl font-bold text-[#441015]">No matching fruits found</p>
+          <p class="text-sm text-[#786F50]">Try clearing your search or switching back to "All" fruits.</p>
+          <button
+            type="button"
+            onclick="resetFilters()"
+            class="px-4 py-2 rounded-xl bg-[#582419] text-white text-sm font-semibold hover:bg-[#441015] transition cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Sticky Store Pickup Order Summary -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
+        <div class="bg-white rounded-2xl border border-[#C39583]/60 shadow-sm overflow-hidden">
+          <div class="bg-[#441015] text-cream-50 px-5 py-4 flex items-center justify-between">
+            <div>
+              <h2 class="font-serif text-lg font-bold">Pickup Order List</h2>
+              <p class="text-xs text-[#C39583]">Store Pickup Only &bull; Tiruvottiyur</p>
+            </div>
+            <span id="cartItemCountBadge" class="px-2.5 py-1 rounded-full bg-[#582419] border border-[#967F59]/50 text-xs font-bold">
+              0 items
+            </span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- Pickup Only Reminder Pill -->
+            <div class="bg-cream-100 border border-[#C39583]/60 rounded-xl p-3 text-xs text-[#582419] leading-relaxed">
+              <strong class="text-[#441015] block mb-0.5">Store Pickup Only</strong>
+              Pick up fresh at <strong>Shanmugapuram 7th Street, Tiruvottiyur</strong>. Delivery is not available right now.
+            </div>
+
+            <!-- Selected Items List -->
+            <div id="cartItemsContainer" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+              <div class="text-center py-8 text-sm text-[#786F50]">
+                Your pickup list is empty.<br />
+                Select a weight and tap <strong class="text-[#582419]">+ Add</strong> on any in-stock fruit.
+              </div>
+            </div>
+
+            <!-- Total & WhatsApp Actions -->
+            <div class="border-t border-[#C39583]/40 pt-4 space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-[#786F50] font-medium">Estimated Pickup Total</span>
+                <span id="cartTotalAmount" class="font-serif text-xl font-bold text-[#441015]">₹0</span>
+              </div>
+
+              <div class="space-y-2">
+                <label for="customerNameInput" class="block text-xs font-semibold text-[#582419]">
+                  Your Name (Optional for Pickup Tag)
+                </label>
+                <input
+                  id="customerNameInput"
+                  type="text"
+                  placeholder="Enter your name"
+                  class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-[#C39583] text-sm text-[#441015] placeholder:text-[#967F59] focus:outline-none focus:ring-2 focus:ring-[#786F50]"
+                />
+              </div>
+
+              <button
+                type="button"
+                onclick="sendWhatsAppOrder('919042589176')"
+                class="w-full py-3 px-4 rounded-xl bg-[#582419] hover:bg-[#441015] text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+              >
+                Send Pickup List on WhatsApp (9042589176)
+              </button>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onclick="sendWhatsAppOrder('917708583089')"
+                  class="py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-[#C39583]/35 text-[#441015] font-semibold text-xs border border-[#C39583] transition cursor-pointer"
+                >
+                  Alt WhatsApp (7708583089)
+                </button>
+                <button
+                  type="button"
+                  onclick="copyOrderSummary()"
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-cream-50 text-[#582419] font-semibold text-xs border border-[#967F59] transition cursor-pointer"
+                >
+                  Copy List
+                </button>
+              </div>
+
+              <button
+                id="clearCartBtn"
+                type="button"
+                onclick="clearCart()"
+                class="hidden w-full py-2 text-xs font-semibold text-[#582419] hover:text-[#441015] underline transition cursor-pointer"
+              >
+                Clear Pickup List
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Store Location & Footer -->
+  <footer id="store-location" class="bg-[#441015] text-cream-100 mt-12 border-t border-[#582419]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-[#582419]">
+        <div class="space-y-2">
+          <h3 class="font-serif text-2xl font-bold text-white">the fruit corner</h3>
+          <p class="text-sm text-[#C39583]">{ fresh fruit every day )</p>
+          <p class="text-xs text-[#F2E6E0]/80 pt-1">
+            Store Pickup Only &bull; Fresh fruits hand-selected every morning.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#C39583]">Store Pickup Address</h4>
+          <p class="text-sm text-white leading-relaxed font-medium">
+            SHANMUGAPURAM 7TH STREET<br />
+            NEAR JOTHI FANCY STORE<br />
+            AJAX BACK SIDE<br />
+            TIRUVOTTIYUR, CHENNAI 600019
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#C39583]">Contact &amp; WhatsApp</h4>
+          <p class="text-sm text-white font-semibold">
+            Primary: <a href="tel:9042589176" class="underline hover:text-[#C39583]">9042589176</a>
+          </p>
+          <p class="text-sm text-white font-semibold">
+            Secondary: <a href="tel:7708583089" class="underline hover:text-[#C39583]">7708583089</a>
+          </p>
+          <p class="text-xs text-[#F2E6E0]/80 pt-1">
+            Message ahead on WhatsApp to confirm availability before pickup.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#C39583]">
+        <p>&copy; <span id="yearSpan"></span> the fruit corner. Store Pickup Only.</p>
+        <p class="font-bold tracking-wider uppercase text-white">YOGALAKSHMI</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Password Unlock Modal (Zero hints or public reset options visible to customers) -->
+  <div id="adminPasswordModal" class="hidden fixed inset-0 z-50 bg-[#441015]/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-[#C39583] shadow-xl space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#C39583]/30 text-[#441015] text-xs font-bold uppercase">
+            Owner Access Only
+          </span>
+          <h3 class="font-serif text-xl font-bold text-[#441015] mt-1">
+            Enter Admin Password
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closePasswordModal()"
+          class="text-[#967F59] hover:text-[#441015] text-sm font-bold px-2 py-1 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-[#786F50] leading-relaxed">
+        Enter your Admin password to unlock <strong class="text-[#441015]">Store Open/Closed</strong> control, fruit photo uploads, price edits, and daily tip customization.
+      </p>
+
+      <form onsubmit="submitAdminPassword(event)" class="space-y-3">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-semibold text-[#582419] mb-1">
+            Admin Password
+          </label>
+          <input
+            id="adminPasswordInput"
+            type="password"
+            required
+            autocomplete="off"
+            placeholder="Enter password"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-[#C39583] text-sm text-[#441015] focus:outline-none focus:ring-2 focus:ring-[#786F50]"
+          />
+          <p id="adminPasswordError" class="hidden text-xs font-semibold text-[#582419] mt-1.5">
+            Incorrect password. Please try again.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onclick="closePasswordModal()"
+            class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-[#C39583]/30 text-[#582419] text-xs font-semibold transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-xl bg-[#582419] hover:bg-[#441015] text-white text-xs font-semibold transition cursor-pointer"
+          >
+            Unlock Admin Edit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden bg-[#441015] text-cream-50 text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-[#C39583]/50"
+  ></div>
+
+  <script>
+    /**
+     * Permanent Admin Password & LocalStorage Keys
+     */
+    const PERMANENT_ADMIN_PASSWORD = "its so easy to fall in business";
+    const STORAGE_KEY_FRUITS = "the_fruit_corner_catalog_v6";
+    const STORAGE_KEY_STORE_OPEN = "the_fruit_corner_store_open_v1";
+
+    /**
+     * Generates a clean SVG data-URI fallback image for any fruit name
+     */
+    function buildFallbackFruitSvg(fruitName) {
+      const safeLabel = String(fruitName || "Fresh Fruit").slice(0, 22);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#EAD8D0"/>
+            <stop offset="100%" stop-color="#FAF5F2"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="360" fill="url(#g)"/>
+        <circle cx="300" cy="145" r="54" fill="#C39583" fill-opacity="0.32"/>
+        <text x="300" y="154" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#441015">the fruit corner</text>
+        <text x="300" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#582419">${safeLabel.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>
+        <text x="300" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#786F50">Fresh Fruit Every Day</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    /**
+     * Converts common share links (Google Drive, Dropbox) into direct image URLs
+     */
+    function normalizeImageUrl(rawUrl, fruitName) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) {
+        return buildFallbackFruitSvg(fruitName);
+      }
+
+      if (trimmed.startsWith("data:image/")) {
+        return trimmed;
+      }
+
+      // Google Drive share link -> direct image view URL
+      const driveMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w800`;
+      }
+
+      // Dropbox share link -> direct raw image URL
+      if (trimmed.includes("dropbox.com")) {
+        return trimmed.replace("?dl=0", "?raw=1").replace("&dl=0", "&raw=1");
+      }
+
+      return trimmed;
+    }
+
+    /**
+     * Compresses an uploaded image file so it fits comfortably inside localStorage
+     */
+    function compressImageFileToDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 640;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          callback(compressedDataUrl);
+        };
+        img.onerror = function () {
+          callback(ev.target.result);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * Default multi-day tip banks per fruit so tips rotate automatically every single day
+     */
+    const DEFAULT_FRUIT_TIPS_BY_ID = {
+      1: [
+        "Keep Royal Gala apples in the fridge crisper for extra crunch.",
+        "Enjoy with the skin on (washed well) for maximum natural fiber.",
+        "Slice just before serving so the sweet-crisp bite stays fresh."
+      ],
+      2: [
+        "Shimla apples taste great chilled after an afternoon walk.",
+        "Store away from strong-smelling onions or spices in your kitchen.",
+        "Pair apple slices with a pinch of chat masala or eat plain."
+      ],
+      3: [
+        "Poovan bananas ripen fast at room temp—eat within 2–3 days.",
+        "Best quick pre-workout or morning tiffin fruit.",
+        "Keep bunch hanging or on a flat plate so bruises don't form."
+      ],
+      4: [
+        "Robusta bananas with light green tips stay firm a bit longer.",
+        "Great for smoothies, curd bowls, or simple evening snacks.",
+        "Avoid refrigerating unripe green bananas so they ripen evenly."
+      ],
+      5: [
+        "Red bananas (Sevvazhai) are rich in potassium and creamy texture.",
+        "Let them soften slightly for peak sweetness and aroma.",
+        "Ideal daily fruit for kids and elders alike."
+      ],
+      6: [
+        "Yelakki bananas are sweet, compact, and easy to pack in bags.",
+        "Perfect paired with roasted nuts or morning oats.",
+        "Choose speckled yellow skin for extra sweetness."
+      ],
+      7: [
+        "Roll Nagpur oranges gently on the counter before peeling for more juice.",
+        "Best eaten fresh or squeezed right before drinking.",
+        "Store in a cool spot or fridge for refreshing citrus slices."
+      ],
+      8: [
+        "Sweet lime (Mosambi) makes a light, refreshing morning juice.",
+        "Pick heavy fruits for their size—heavier means juicier.",
+        "Consume freshly cut or juiced for best vitamin C retention."
+      ],
+      9: [
+        "Tap pomegranate skin lightly—a metallic ring often means crisp arils.",
+        "Score the crown and peel under water to keep hands stain-free.",
+        "Sprinkle over fruit bowls, salads, or eat straight from a bowl."
+      ],
+      10: [
+        "Look for a creamy yellow field spot on Kiran watermelon for ripeness.",
+        "Chill watermelon cubes for 30 minutes for peak summer refreshment.",
+        "Cut only what you plan to eat in a day and cover in the fridge."
+      ],
+      11: [
+        "Ripe Muskmelon (Kirni) gives off a sweet aroma near the stem.",
+        "Scoop out seeds and chill before serving chilled cubes or juice.",
+        "Great hydrating mid-day fruit choice."
+      ],
+      12: [
+        "Red Lady papaya is ready when skin turns mostly golden-orange.",
+        "A squeeze of fresh lime enhances ripe papaya flavor.",
+        "Keep cut papaya chilled and enjoy fresh."
+      ],
+      13: [
+        "Vazhakulam pineapple is prized for sweet-tart tropical balance.",
+        "Trim eyes cleanly and slice into rings or bite-sized chunks.",
+        "Enjoy chilled on hot afternoons."
+      ],
+      14: [
+        "White guava gives a crisp bite with a touch of rock salt & chili.",
+        "Choose firm, fragrant guavas with light green-yellow skin.",
+        "Wash thoroughly and eat whole or sliced."
+      ],
+      15: [
+        "Pink guava has soft, fragrant flesh and gentle sweetness.",
+        "Great sliced for afternoon snacking or fruit chaat.",
+        "Store in a breathable bag in the fridge if holding for 2 days."
+      ],
+      16: [
+        "Rinse green seedless grapes right before eating rather than washing early.",
+        "Keep bunches chilled in the fridge for a crisp snap.",
+        "Sweet, seedless, and easy for lunchboxes."
+      ],
+      17: [
+        "Black seedless grapes bring rich, juicy sweetness to any snack bowl.",
+        "Check stems are green and firm when picking your bunch.",
+        "Great chilled on warm days."
+      ],
+      18: [
+        "Panneer grapes have a classic local aroma and juicy bite.",
+        "Rinse gently under cool water before serving.",
+        "Enjoy fresh in small bowls after meals."
+      ],
+      19: [
+        "Banganapalli mangoes are fibreless and smooth—great sliced or cubed.",
+        "Let slightly firm mangoes finish ripening on the counter.",
+        "Chill for 20 minutes before serving for sweet flavor."
+      ],
+      20: [
+        "Ripe Sapota (Chikoo) feels slightly soft with gentle pressure.",
+        "Avoid cutting until fully ripe so the texture stays creamy.",
+        "Delicious plain or blended into a chilled milkshake."
+      ],
+      21: [
+        "Green kiwi brings a bright tang—slice in half and scoop with a spoon.",
+        "Firm kiwis ripen faster kept near bananas or apples.",
+        "Great addition to fruit salads and breakfast bowls."
+      ],
+      22: [
+        "Dragon fruit has a subtle, refreshing sweetness—chill before slicing.",
+        "Slice lengthwise or into wedges for a colorful platter.",
+        "Pairs nicely with citrus or berries."
+      ],
+      23: [
+        "Custard apple (Sitaphal) is best eaten when softly yielding to touch.",
+        "Scoop out the sweet, creamy pulp with a spoon.",
+        "Enjoy fresh right after opening."
+      ],
+      24: [
+        "Washington pears are juicy and crisp—great sliced with cheese or nuts.",
+        "Store at room temperature to soften, or chill for crunch.",
+        "Rinse well and eat with skin on."
+      ],
+      25: [
+        "Fresh figs (Anjeer) are delicate—handle gently and eat within 1–2 days.",
+        "Soft, jammy inside with gentle sweetness.",
+        "Enjoy fresh as a quick energy bite."
+      ],
+      26: [
+        "Nendran bananas are versatile—enjoy ripe raw or steamed for tiffin.",
+        "Firm yellow Nendran holds shape well for traditional snacks.",
+        "Keep at room temperature until ready to use."
+      ]
+    };
+
+    const GENERIC_DAILY_TIPS = [
+      "Pick fresh daily batches early for best taste and crispness.",
+      "Store cut fruits in an airtight box in the fridge and enjoy fresh.",
+      "Rinse fresh fruit under clean running water right before eating."
+    ];
+
+    function getFruitTipsList(fruit) {
+      if (fruit && Array.isArray(fruit.dailyTips) && fruit.dailyTips.length > 0) {
+        return fruit.dailyTips;
+      }
+      if (fruit && DEFAULT_FRUIT_TIPS_BY_ID[fruit.id]) {
+        return DEFAULT_FRUIT_TIPS_BY_ID[fruit.id];
+      }
+      return GENERIC_DAILY_TIPS;
+    }
+
+    let dailyTipDayOffset = 0;
+
+    function getDayIndexForRotation() {
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 0);
+      const diffMs = now - startOfYear;
+      const dayOfYear = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      return Math.max(0, dayOfYear + dailyTipDayOffset);
+    }
+
+    function getActiveDailyTip(fruit) {
+      const tips = getFruitTipsList(fruit);
+      const idx = (getDayIndexForRotation() + (Number(fruit.id) || 0)) % tips.length;
+      return tips[idx];
+    }
+
+    function cycleDailyTipDayOffset() {
+      dailyTipDayOffset = (dailyTipDayOffset + 1) % 7;
+      const labelEl = document.getElementById('tipDayOffsetLabel');
+      if (labelEl) {
+        labelEl.textContent = dailyTipDayOffset === 0 ? "Today" : `+${dailyTipDayOffset}d`;
+      }
+      renderCatalog();
+      showToast(
+        dailyTipDayOffset === 0
+          ? "Showing today's automatic daily tips"
+          : `Previewing daily tips +${dailyTipDayOffset} day(s) ahead`
+      );
+    }
+
+    /**
+     * 26 Fruit Varieties for "the fruit corner { fresh fruit every day )"
+     */
+    const INITIAL_FRUITS = [
+      { id: 1, name: "Royal Gala Apple", note: "Crisp & sweet daily eating apple", inStock: true, imageUrl: "", options: [{ label: "500g", price: 110 }, { label: "1 kg", price: 210 }] },
+      { id: 2, name: "Shimla Red Apple", note: "Crunchy orchard fresh apples", inStock: true, imageUrl: "", options: [{ label: "500g", price: 95 }, { label: "1 kg", price: 180 }] },
+      { id: 3, name: "Poovan Banana", note: "Sweet small-medium table bananas", inStock: true, imageUrl: "", options: [{ label: "6 pcs", price: 35 }, { label: "12 pcs", price: 65 }] },
+      { id: 4, name: "Robusta Banana", note: "Creamy & filling everyday banana", inStock: true, imageUrl: "", options: [{ label: "500g", price: 30 }, { label: "1 kg", price: 55 }] },
+      { id: 5, name: "Red Banana (Sevvazhai)", note: "Rich aroma & natural sweetness", inStock: true, imageUrl: "", options: [{ label: "4 pcs", price: 60 }, { label: "8 pcs", price: 115 }] },
+      { id: 6, name: "Yelakki Banana", note: "Bite-sized sweet hill bananas", inStock: true, imageUrl: "", options: [{ label: "500g", price: 50 }, { label: "1 kg", price: 95 }] },
+      { id: 7, name: "Nagpur Orange", note: "Easy-peel juicy citrus segments", inStock: true, imageUrl: "", options: [{ label: "500g", price: 65 }, { label: "1 kg", price: 120 }] },
+      { id: 8, name: "Sweet Lime (Mosambi)", note: "Fresh juice & mild sweet citrus", inStock: true, imageUrl: "", options: [{ label: "500g", price: 50 }, { label: "1 kg", price: 90 }] },
+      { id: 9, name: "Bhagwa Pomegranate", note: "Ruby-red juicy arils", inStock: true, imageUrl: "", options: [{ label: "500g", price: 105 }, { label: "1 kg", price: 200 }] },
+      { id: 10, name: "Kiran Watermelon", note: "Sweet, dark-green striped melon", inStock: true, imageUrl: "", options: [{ label: "1 Whole (~2.5kg)", price: 95 }, { label: "Half Cut", price: 50 }] },
+      { id: 11, name: "Muskmelon (Kirni)", note: "Fragrant & cooling summer melon", inStock: true, imageUrl: "", options: [{ label: "1 Whole (~1kg)", price: 60 }, { label: "2 Whole", price: 115 }] },
+      { id: 12, name: "Red Lady Papaya", note: "Ripe, soft & naturally sweet", inStock: true, imageUrl: "", options: [{ label: "1 Whole (~1.2kg)", price: 65 }, { label: "2 Whole", price: 125 }] },
+      { id: 13, name: "Vazhakulam Pineapple", note: "Sweet-tangy golden tropical fruit", inStock: true, imageUrl: "", options: [{ label: "1 Whole", price: 75 }, { label: "2 Whole", price: 145 }] },
+      { id: 14, name: "White Guava", note: "Crunchy farm-fresh guava", inStock: true, imageUrl: "", options: [{ label: "500g", price: 45 }, { label: "1 kg", price: 85 }] },
+      { id: 15, name: "Pink Guava", note: "Soft, aromatic pink flesh", inStock: true, imageUrl: "", options: [{ label: "500g", price: 55 }, { label: "1 kg", price: 100 }] },
+      { id: 16, name: "Green Seedless Grapes", note: "Crisp & sweet bunch grapes", inStock: true, imageUrl: "", options: [{ label: "500g", price: 65 }, { label: "1 kg", price: 120 }] },
+      { id: 17, name: "Black Seedless Grapes", note: "Juicy dark table grapes", inStock: true, imageUrl: "", options: [{ label: "500g", price: 75 }, { label: "1 kg", price: 140 }] },
+      { id: 18, name: "Panneer Grapes", note: "Classic seeded aromatic grapes", inStock: true, imageUrl: "", options: [{ label: "500g", price: 60 }, { label: "1 kg", price: 110 }] },
+      { id: 19, name: "Banganapalli Mango", note: "Sweet, fibreless seasonal favourite", inStock: true, imageUrl: "", options: [{ label: "500g", price: 85 }, { label: "1 kg", price: 160 }] },
+      { id: 20, name: "Sapota (Chikoo)", note: "Honey-sweet malty pulp", inStock: true, imageUrl: "", options: [{ label: "500g", price: 45 }, { label: "1 kg", price: 85 }] },
+      { id: 21, name: "Green Kiwi", note: "Tangy-sweet vitamin-rich kiwi", inStock: true, imageUrl: "", options: [{ label: "3 pcs Pack", price: 110 }, { label: "6 pcs Pack", price: 210 }] },
+      { id: 22, name: "Dragon Fruit (White/Pink)", note: "Refreshing mild tropical fruit", inStock: true, imageUrl: "", options: [{ label: "1 pc (~350g)", price: 85 }, { label: "2 pcs", price: 165 }] },
+      { id: 23, name: "Custard Apple (Sitaphal)", note: "Creamy & sweet seasonal fruit", inStock: true, imageUrl: "", options: [{ label: "500g", price: 80 }, { label: "1 kg", price: 150 }] },
+      { id: 24, name: "Washington Pear", note: "Juicy, crisp & smooth texture", inStock: true, imageUrl: "", options: [{ label: "500g", price: 95 }, { label: "1 kg", price: 180 }] },
+      { id: 25, name: "Fresh Figs (Anjeer)", note: "Soft, sweet fresh orchard figs", inStock: true, imageUrl: "", options: [{ label: "250g Box", price: 90 }, { label: "500g Box", price: 175 }] },
+      { id: 26, name: "Nendran Banana", note: "Firm Kerala-style cooking & ripe banana", inStock: true, imageUrl: "", options: [{ label: "500g", price: 45 }, { label: "1 kg", price: 85 }] }
+    ];
+
+    function loadFruitsFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_FRUITS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(item => ({
+              ...item,
+              imageUrl: item.imageUrl || "",
+              dailyTips: Array.isArray(item.dailyTips) && item.dailyTips.length > 0
+                ? item.dailyTips
+                : (DEFAULT_FRUIT_TIPS_BY_ID[item.id] || GENERIC_DAILY_TIPS)
+            }));
+          }
+        }
+      } catch (err) {
+        console.warn("Unable to read saved fruits:", err);
+      }
+      return JSON.parse(JSON.stringify(INITIAL_FRUITS)).map(item => ({
+        ...item,
+        dailyTips: DEFAULT_FRUIT_TIPS_BY_ID[item.id] || GENERIC_DAILY_TIPS
+      }));
+    }
+
+    function saveFruitsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_FRUITS, JSON.stringify(fruits));
+        return true;
+      } catch (err) {
+        console.warn("Unable to save fruits to localStorage:", err);
+        showToast("Photo file was too large to save—try a smaller photo or image link.");
+        return false;
+      }
+    }
+
+    function loadStoreOpenState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_STORE_OPEN);
+        if (saved !== null) {
+          return saved === "true";
+        }
+      } catch (err) {
+        console.warn("Unable to read store open state:", err);
+      }
+      return true;
+    }
+
+    function saveStoreOpenState(isOpen) {
+      try {
+        localStorage.setItem(STORAGE_KEY_STORE_OPEN, String(isOpen));
+      } catch (err) {
+        console.warn("Unable to save store open state:", err);
+      }
+    }
+
+    let fruits = loadFruitsFromStorage();
+    let isStoreOpen = loadStoreOpenState();
+    let isAdminUnlocked = false;
+    let searchQuery = "";
+    let stockFilter = "all";
+    const selectedOptionByFruit = {};
+    const cart = {};
+
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+    const fruitGridEl = document.getElementById("fruitGrid");
+    const emptyStateEl = document.getElementById("emptyState");
+    const visibleCountLabelEl = document.getElementById("visibleCountLabel");
+
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      clearSearchBtnEl.classList.toggle("hidden", searchQuery.length === 0);
+      renderCatalog();
+    });
+
+    /**
+     * Store Open / Closed UI & Admin Toggle
+     */
+    function updateStoreStatusUI() {
+      const topBadge = document.getElementById("topStoreStatusBadge");
+      const topDot = document.getElementById("topStoreStatusDot");
+      const topText = document.getElementById("topStoreStatusText");
+
+      const heroCard = document.getElementById("heroStoreStatusCard");
+      const heroDot = document.getElementById("heroStoreStatusDot");
+      const heroText = document.getElementById("heroStoreStatusText");
+      const closedBanner = document.getElementById("storeClosedNoticeBanner");
+      const adminToggleBtn = document.getElementById("adminStoreStatusToggleBtn");
+
+      if (isStoreOpen) {
+        topBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase bg-[#786F50] text-white shadow-xs";
+        topDot.className = "w-2 h-2 rounded-full bg-white animate-pulse";
+        topText.textContent = "STORE OPEN";
+
+        heroCard.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#786F50] text-white text-xs sm:text-sm font-extrabold tracking-wide uppercase shadow-sm";
+        heroDot.className = "w-2.5 h-2.5 rounded-full bg-white animate-ping";
+        heroText.textContent = "STORE OPEN NOW";
+
+        closedBanner.classList.add("hidden");
+
+        if (adminToggleBtn) {
+          adminToggleBtn.className = "px-3.5 py-2 rounded-xl bg-[#786F50] hover:bg-[#582419] text-white text-xs font-bold transition cursor-pointer shadow-xs";
+          adminToggleBtn.textContent = "Status: STORE OPEN (Tap to Close)";
+        }
+      } else {
+        topBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase bg-[#C39583] text-[#441015] shadow-xs";
+        topDot.className = "w-2 h-2 rounded-full bg-[#441015]";
+        topText.textContent = "STORE CLOSED";
+
+        heroCard.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#582419] text-white text-xs sm:text-sm font-extrabold tracking-wide uppercase shadow-sm";
+        heroDot.className = "w-2.5 h-2.5 rounded-full bg-[#C39583]";
+        heroText.textContent = "STORE CLOSED NOW";
+
+        closedBanner.classList.remove("hidden");
+
+        if (adminToggleBtn) {
+          adminToggleBtn.className = "px-3.5 py-2 rounded-xl bg-[#582419] hover:bg-[#441015] text-white text-xs font-bold transition cursor-pointer shadow-xs";
+          adminToggleBtn.textContent = "Status: STORE CLOSED (Tap to Open)";
+        }
+      }
+    }
+
+    function toggleStoreOpenClosed() {
+      if (!isAdminUnlocked) {
+        openPasswordModal();
+        return;
+      }
+      isStoreOpen = !isStoreOpen;
+      saveStoreOpenState(isStoreOpen);
+      updateStoreStatusUI();
+      showToast(
+        isStoreOpen
+          ? "Store status updated to STORE OPEN"
+          : "Store status updated to STORE CLOSED"
+      );
+    }
+
+    /**
+     * Admin Password Protection Flow (Permanent Password Only)
+     */
+    function handleAdminHeaderClick() {
+      if (isAdminUnlocked) {
+        lockAdminMode();
+      } else {
+        openPasswordModal();
+      }
+    }
+
+    function openPasswordModal() {
+      const modal = document.getElementById("adminPasswordModal");
+      const input = document.getElementById("adminPasswordInput");
+      const errorEl = document.getElementById("adminPasswordError");
+      errorEl.classList.add("hidden");
+      input.value = "";
+      modal.classList.remove("hidden");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePasswordModal() {
+      document.getElementById("adminPasswordModal").classList.add("hidden");
+    }
+
+    function submitAdminPassword(event) {
+      event.preventDefault();
+      const entered = document.getElementById("adminPasswordInput").value;
+      const errorEl = document.getElementById("adminPasswordError");
+
+      if (entered === PERMANENT_ADMIN_PASSWORD) {
+        isAdminUnlocked = true;
+        closePasswordModal();
+        updateAdminUIState();
+        renderCatalog();
+        showToast("Admin Edit unlocked");
+      } else {
+        errorEl.classList.remove("hidden");
+      }
+    }
+
+    function lockAdminMode() {
+      isAdminUnlocked = false;
+      updateAdminUIState();
+      renderCatalog();
+      showToast("Admin Edit locked");
+    }
+
+    function updateAdminUIState() {
+      const panel = document.getElementById("adminControlPanel");
+      const topDot = document.getElementById("topAdminDot");
+      const topBtnText = document.getElementById("topAdminBtnText");
+      const catalogBtn = document.getElementById("catalogAdminToggleBtn");
+      const catalogBadge = document.getElementById("catalogAdminBadge");
+      const catalogLabel = document.getElementById("catalogAdminBtnLabel");
+      const statusBanner = document.getElementById("adminStatusBannerText");
+      const helperText = document.getElementById("helperModeText");
+
+      if (isAdminUnlocked) {
+        panel.classList.remove("hidden");
+        topDot.className = "w-2 h-2 rounded-full bg-white";
+        topBtnText.textContent = "Lock Admin";
+
+        catalogBtn.className = "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#786F50] hover:bg-[#582419] text-white font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer";
+        catalogBadge.textContent = "UNLOCKED";
+        catalogLabel.textContent = "Lock Admin";
+
+        statusBanner.textContent = "Admin Edit Active";
+        statusBanner.className = "font-semibold text-[#786F50]";
+
+        helperText.innerHTML = "Admin Mode Active: Toggle <strong class='text-[#441015]'>Store Open/Closed</strong>, upload or paste fruit photos, edit prices, or customize daily tips.";
+      } else {
+        panel.classList.add("hidden");
+        topDot.className = "w-2 h-2 rounded-full bg-[#C39583]";
+        topBtnText.textContent = "Admin Edit";
+
+        catalogBtn.className = "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#582419] hover:bg-[#441015] text-white font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer";
+        catalogBadge.textContent = "LOCKED";
+        catalogLabel.textContent = "Admin Edit";
+
+        statusBanner.textContent = "Customer View (Admin Locked)";
+        statusBanner.className = "font-semibold text-[#582419]";
+
+        helperText.innerHTML = "Click <strong class='text-[#582419]'>Admin Edit</strong> with your password to toggle store open/closed, update photos, edit prices, or customize daily rotating tips.";
+      }
+    }
+
+    /**
+     * New Fruit Image Handlers (Gallery Upload + URL Preview)
+     */
+    function updateNewFruitImagePreview(rawUrl) {
+      const wrap = document.getElementById("newFruitImagePreviewWrap");
+      const img = document.getElementById("newFruitImagePreviewImg");
+      const nameVal = document.getElementById("newFruitName").value.trim() || "New Fruit";
+      const trimmed = String(rawUrl || "").trim();
+
+      if (!trimmed) {
+        wrap.classList.add("hidden");
+        wrap.classList.remove("flex");
+        return;
+      }
+
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = buildFallbackFruitSvg(nameVal);
+      };
+      img.src = normalizeImageUrl(trimmed, nameVal);
+      wrap.classList.remove("hidden");
+      wrap.classList.add("flex");
+    }
+
+    function handleNewFruitFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      compressImageFileToDataUrl(file, (compressedDataUrl) => {
+        const urlInput = document.getElementById("newFruitImageUrl");
+        urlInput.value = compressedDataUrl;
+        updateNewFruitImagePreview(compressedDataUrl);
+        showToast("Photo loaded! Click '+ Add Fruit to Menu' to save.");
+      });
+    }
+
+    /**
+     * Inline Fruit Image Handlers (Gallery Upload + Live Card Preview)
+     */
+    function previewInlineImageUrl(fruitId, rawUrl) {
+      const fruit = fruits.find(f => f.id === fruitId);
+      const cardImg = document.getElementById(`card-img-${fruitId}`);
+      if (!cardImg) return;
+      const fruitName = fruit ? fruit.name : "Fresh Fruit";
+      cardImg.onerror = function () {
+        this.onerror = null;
+        this.src = buildFallbackFruitSvg(fruitName);
+      };
+      cardImg.src = normalizeImageUrl(rawUrl, fruitName);
+    }
+
+    function handleInlineFruitFileSelect(event, fruitId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      compressImageFileToDataUrl(file, (compressedDataUrl) => {
+        const urlInput = document.getElementById(`edit-image-${fruitId}`);
+        if (urlInput) {
+          urlInput.value = compressedDataUrl;
+        }
+        previewInlineImageUrl(fruitId, compressedDataUrl);
+        showToast("Photo preview updated! Click 'Save Fruit Changes' below.");
+      });
+    }
+
+    /**
+     * Admin Catalog Actions (Protected by isAdminUnlocked)
+     */
+    function handleAddFruit(event) {
+      event.preventDefault();
+      if (!isAdminUnlocked) {
+        openPasswordModal();
+        return;
+      }
+
+      const nameInput = document.getElementById("newFruitName");
+      const noteInput = document.getElementById("newFruitNote");
+      const optionLabelInput = document.getElementById("newFruitOptionLabel");
+      const priceInput = document.getElementById("newFruitPrice");
+      const imageUrlInput = document.getElementById("newFruitImageUrl");
+      const imageFileInput = document.getElementById("newFruitImageFile");
+      const tipsInput = document.getElementById("newFruitTips");
+
+      const name = nameInput.value.trim();
+      const note = noteInput.value.trim() || "Fresh daily pickup stock";
+      const optionLabel = optionLabelInput.value.trim() || "1 kg";
+      const price = Math.max(1, parseInt(priceInput.value, 10) || 100);
+      const halfPrice = Math.max(1, Math.round(price / 2));
+      const imageUrl = normalizeImageUrl(imageUrlInput ? imageUrlInput.value : "", name);
+      const customTips = tipsInput && tipsInput.value.trim()
+        ? tipsInput.value.split('\n').map(t => t.trim()).filter(Boolean)
+        : GENERIC_DAILY_TIPS;
+
+      if (!name) return;
+
+      const nextId = fruits.reduce((maxId, f) => Math.max(maxId, f.id), 0) + 1;
+
+      fruits.unshift({
+        id: nextId,
+        name,
+        note,
+        inStock: true,
+        imageUrl,
+        dailyTips: customTips,
+        options: [
+          { label: optionLabel === "1 kg" ? "500g" : "Half Pack", price: halfPrice },
+          { label: optionLabel, price }
+        ]
+      });
+
+      if (!saveFruitsToStorage()) {
+        fruits.shift();
+        return;
+      }
+
+      nameInput.value = "";
+      noteInput.value = "";
+      priceInput.value = "";
+      if (imageUrlInput) imageUrlInput.value = "";
+      if (imageFileInput) imageFileInput.value = "";
+      if (tipsInput) tipsInput.value = "";
+      const previewWrap = document.getElementById("newFruitImagePreviewWrap");
+      if (previewWrap) {
+        previewWrap.classList.add("hidden");
+        previewWrap.classList.remove("flex");
+      }
+
+      renderCatalog();
+      showToast(`Added "${name}" to the fruit menu`);
+    }
+
+    function saveInlineFruitEdit(fruitId) {
+      if (!isAdminUnlocked) {
+        openPasswordModal();
+        return;
+      }
+
+      const fruit = fruits.find(f => f.id === fruitId);
+      if (!fruit) return;
+
+      const nameVal = document.getElementById(`edit-name-${fruitId}`).value.trim();
+      const noteVal = document.getElementById(`edit-note-${fruitId}`).value.trim();
+      const imageVal = document.getElementById(`edit-image-${fruitId}`).value.trim();
+      const tipsRawEl = document.getElementById(`edit-tips-${fruitId}`);
+      const parsedTips = tipsRawEl
+        ? tipsRawEl.value.split('\n').map(t => t.trim()).filter(Boolean)
+        : [];
+      const l1 = document.getElementById(`edit-opt1-label-${fruitId}`).value.trim() || "500g";
+      const p1 = Math.max(1, parseInt(document.getElementById(`edit-opt1-price-${fruitId}`).value, 10) || fruit.options[0].price);
+      const l2 = document.getElementById(`edit-opt2-label-${fruitId}`).value.trim() || "1 kg";
+      const p2 = Math.max(1, parseInt(document.getElementById(`edit-opt2-price-${fruitId}`).value, 10) || (fruit.options[1] ? fruit.options[1].price : p1 * 2));
+
+      if (!nameVal) {
+        showToast("Fruit name cannot be empty");
+        return;
+      }
+
+      fruit.name = nameVal;
+      fruit.note = noteVal || fruit.note;
+      fruit.imageUrl = normalizeImageUrl(imageVal, nameVal);
+      if (parsedTips.length > 0) {
+        fruit.dailyTips = parsedTips;
+      }
+      fruit.options = [
+        { label: l1, price: p1 },
+        { label: l2, price: p2 }
+      ];
+
+      saveFruitsToStorage();
+      renderCatalog();
+      renderCart();
+      showToast(`Saved changes for ${fruit.name}`);
+    }
+
+    function deleteFruitById(fruitId) {
+      if (!isAdminUnlocked) {
+        openPasswordModal();
+        return;
+      }
+
+      const target = fruits.find(f => f.id === fruitId);
+      if (!target) return;
+
+      fruits = fruits.filter(f => f.id !== fruitId);
+      Object.keys(cart).forEach(key => {
+        if (cart[key].fruitId === fruitId) {
+          delete cart[key];
+        }
+      });
+
+      saveFruitsToStorage();
+      renderCatalog();
+      renderCart();
+      showToast(`Removed "${target.name}" from menu`);
+    }
+
+    function resetCatalogToDefaults() {
+      if (!isAdminUnlocked) {
+        openPasswordModal();
+        return;
+      }
+      fruits = JSON.parse(JSON.stringify(INITIAL_FRUITS)).map(item => ({
+        ...item,
+        dailyTips: DEFAULT_FRUIT_TIPS_BY_ID[item.id] || GENERIC_DAILY_TIPS
+      }));
+      saveFruitsToStorage();
+      renderCatalog();
+      renderCart();
+      showToast("Reset to default 26 fruits");
+    }
+
+    function clearSearch() {
+      searchQuery = "";
+      searchInputEl.value = "";
+      clearSearchBtnEl.classList.add("hidden");
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      setStockFilter("all");
+    }
+
+    function setStockFilter(filter) {
+      stockFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const isActive = btn.dataset.filter === filter;
+        btn.className = isActive
+          ? "filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-[#582419] text-white transition cursor-pointer"
+          : "filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-cream-100 text-[#582419] hover:bg-[#C39583]/35 transition cursor-pointer";
+      });
+      renderCatalog();
+    }
+
+    function toggleStockStatus(fruitId) {
+      if (!isAdminUnlocked) {
+        showToast("Unlock Admin Edit to change stock status");
+        return;
+      }
+
+      const fruit = fruits.find((f) => f.id === fruitId);
+      if (!fruit) return;
+      fruit.inStock = !fruit.inStock;
+      saveFruitsToStorage();
+      renderCatalog();
+      showToast(`${fruit.name} marked as ${fruit.inStock ? "In Stock" : "Out of Stock"}`);
+    }
+
+    function selectWeightOption(fruitId, optionIndex) {
+      selectedOptionByFruit[fruitId] = optionIndex;
+      renderCatalog();
+    }
+
+    function addToCart(fruitId) {
+      const fruit = fruits.find((f) => f.id === fruitId);
+      if (!fruit || !fruit.inStock) return;
+
+      const optIndex = selectedOptionByFruit[fruitId] || 0;
+      const option = fruit.options[optIndex];
+      const cartKey = `${fruit.id}_${optIndex}`;
+
+      if (!cart[cartKey]) {
+        cart[cartKey] = {
+          key: cartKey,
+          fruitId: fruit.id,
+          name: fruit.name,
+          optionLabel: option.label,
+          unitPrice: option.price,
+          qty: 0
+        };
+      }
+      cart[cartKey].qty += 1;
+      renderCart();
+      showToast(`Added ${fruit.name} (${option.label}) to pickup list`);
+    }
+
+    function updateCartQty(cartKey, delta) {
+      if (!cart[cartKey]) return;
+      cart[cartKey].qty += delta;
+      if (cart[cartKey].qty <= 0) {
+        delete cart[cartKey];
+      }
+      renderCart();
+    }
+
+    function clearCart() {
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      renderCart();
+      showToast("Pickup list cleared");
+    }
+
+    function updateFilterCounts() {
+      const total = fruits.length;
+      const inStockCount = fruits.filter((f) => f.inStock).length;
+      const outStockCount = total - inStockCount;
+
+      document.getElementById("countAll").textContent = total;
+      document.getElementById("countIn").textContent = inStockCount;
+      document.getElementById("countOut").textContent = outStockCount;
+    }
+
+    function renderCatalog() {
+      updateFilterCounts();
+
+      const filtered = fruits.filter((fruit) => {
+        const matchesSearch =
+          fruit.name.toLowerCase().includes(searchQuery) ||
+          fruit.note.toLowerCase().includes(searchQuery) ||
+          getActiveDailyTip(fruit).toLowerCase().includes(searchQuery);
+
+        const matchesStock =
+          stockFilter === "all" ||
+          (stockFilter === "in" && fruit.inStock) ||
+          (stockFilter === "out" && !fruit.inStock);
+
+        return matchesSearch && matchesStock;
+      });
+
+      visibleCountLabelEl.textContent = `Showing ${filtered.length} of ${fruits.length} fruits`;
+
+      if (filtered.length === 0) {
+        fruitGridEl.innerHTML = "";
+        emptyStateEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyStateEl.classList.add("hidden");
+
+      fruitGridEl.innerHTML = filtered
+        .map((fruit) => {
+          const activeOptIdx = selectedOptionByFruit[fruit.id] || 0;
+          const activeOpt = fruit.options[activeOptIdx] || fruit.options[0];
+          const opt2 = fruit.options[1] || fruit.options[0];
+          const resolvedImg = normalizeImageUrl(fruit.imageUrl, fruit.name);
+          const fallbackSvg = buildFallbackFruitSvg(fruit.name);
+
+          const stockBadgeClasses = fruit.inStock
+            ? "bg-[#786F50]/15 text-[#441015] border-[#786F50]/40"
+            : "bg-[#C39583]/30 text-[#582419] border-[#582419]/30";
+
+          const dotClasses = fruit.inStock ? "bg-[#786F50]" : "bg-[#582419]";
+          const stockLabel = fruit.inStock ? "In Stock" : "Out of Stock";
+
+          const weightButtonsHtml = fruit.options
+            .map((opt, idx) => {
+              const isSelected = idx === activeOptIdx;
+              return `
+                <button
+                  type="button"
+                  onclick="selectWeightOption(${fruit.id}, ${idx})"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                    isSelected
+                      ? "bg-[#582419] text-white border-[#582419]"
+                      : "bg-cream-50 text-[#582419] border-[#C39583]/70 hover:bg-cream-100"
+                  }"
+                >
+                  ${opt.label} &bull; ₹${opt.price}
+                </button>
+              `;
+            })
+            .join("");
+
+          const statusControlHtml = isAdminUnlocked
+            ? `
+              <button
+                type="button"
+                onclick="toggleStockStatus(${fruit.id})"
+                title="Admin: Click to toggle In Stock / Out of Stock"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${stockBadgeClasses} hover:opacity-80 transition cursor-pointer"
+              >
+                <span class="w-1.5 h-1.5 rounded-full ${dotClasses}"></span>
+                ${stockLabel} ✎
+              </button>
+            `
+            : `
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${stockBadgeClasses}"
+              >
+                <span class="w-1.5 h-1.5 rounded-full ${dotClasses}"></span>
+                ${stockLabel}
+              </span>
+            `;
+
+          const inlineEditorHtml = isAdminUnlocked
+            ? `
+              <div class="mt-3 pt-3 border-t border-dashed border-[#967F59] bg-cream-50/95 p-3 rounded-xl space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#441015]">Admin Edit Card</span>
+                  <button
+                    type="button"
+                    onclick="deleteFruitById(${fruit.id})"
+                    class="text-[11px] font-semibold text-[#582419] hover:text-[#441015] underline cursor-pointer"
+                  >
+                    Delete Fruit
+                  </button>
+                </div>
+                <input
+                  id="edit-name-${fruit.id}"
+                  type="text"
+                  value="${fruit.name.replace(/"/g, '&quot;')}"
+                  aria-label="Fruit name"
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#C39583] text-xs font-semibold text-[#441015]"
+                />
+                <input
+                  id="edit-note-${fruit.id}"
+                  type="text"
+                  value="${fruit.note.replace(/"/g, '&quot;')}"
+                  aria-label="Fruit note"
+                  placeholder="Short fruit note"
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#C39583] text-xs text-[#582419]"
+                />
+                <div class="space-y-1.5">
+                  <label for="edit-image-${fruit.id}" class="block text-[11px] font-semibold text-[#786F50]">Fruit Photo (Upload from Gallery or Paste URL)</label>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onchange="handleInlineFruitFileSelect(event, ${fruit.id})"
+                    class="w-full text-[11px] text-[#582419] file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#C39583]/35 file:text-[#441015] hover:file:bg-[#C39583]/50 cursor-pointer"
+                  />
+                  <input
+                    id="edit-image-${fruit.id}"
+                    type="text"
+                    oninput="previewInlineImageUrl(${fruit.id}, this.value)"
+                    value="${resolvedImg.replace(/"/g, '&quot;')}"
+                    placeholder="Or paste image link here"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#C39583] text-xs text-[#441015]"
+                  />
+                </div>
+                <div class="space-y-1">
+                  <label for="edit-tips-${fruit.id}" class="block text-[11px] font-semibold text-[#786F50]">Daily Rotating Tips (one tip per line — rotates automatically every day)</label>
+                  <textarea
+                    id="edit-tips-${fruit.id}"
+                    rows="3"
+                    aria-label="Daily tips for ${fruit.name}"
+                    class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#C39583] text-xs text-[#441015] leading-relaxed"
+                  >${getFruitTipsList(fruit).join('\n')}</textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input
+                    id="edit-opt1-label-${fruit.id}"
+                    type="text"
+                    value="${fruit.options[0].label.replace(/"/g, '&quot;')}"
+                    aria-label="Option 1 label"
+                    class="px-2 py-1 rounded-lg bg-white border border-[#C39583] text-xs text-[#441015]"
+                  />
+                  <input
+                    id="edit-opt1-price-${fruit.id}"
+                    type="number"
+                    min="1"
+                    value="${fruit.options[0].price}"
+                    aria-label="Option 1 price"
+                    class="px-2 py-1 rounded-lg bg-white border border-[#C39583] text-xs text-[#441015]"
+                  />
+                  <input
+                    id="edit-opt2-label-${fruit.id}"
+                    type="text"
+                    value="${opt2.label.replace(/"/g, '&quot;')}"
+                    aria-label="Option 2 label"
+                    class="px-2 py-1 rounded-lg bg-white border border-[#C39583] text-xs text-[#441015]"
+                  />
+                  <input
+                    id="edit-opt2-price-${fruit.id}"
+                    type="number"
+                    min="1"
+                    value="${opt2.price}"
+                    aria-label="Option 2 price"
+                    class="px-2 py-1 rounded-lg bg-white border border-[#C39583] text-xs text-[#441015]"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onclick="saveInlineFruitEdit(${fruit.id})"
+                  class="w-full py-1.5 px-3 rounded-lg bg-[#582419] hover:bg-[#441015] text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  Save Fruit Changes
+                </button>
+              </div>
+            `
+            : "";
+
+          return `
+            <article class="bg-white rounded-2xl border ${
+              isAdminUnlocked ? "border-[#582419]/60" : "border-[#C39583]/50"
+            } overflow-hidden flex flex-col justify-between transition hover:border-[#967F59] ${
+              fruit.inStock ? "" : "opacity-80 bg-cream-50"
+            }">
+              <div>
+                <!-- Clean Fruit Image Header -->
+                <div class="relative h-40 w-full bg-cream-100 overflow-hidden border-b border-[#C39583]/30">
+                  <img
+                    id="card-img-${fruit.id}"
+                    src="${resolvedImg}"
+                    alt="${fruit.name}"
+                    referrerpolicy="no-referrer"
+                    onerror="this.onerror=null;this.src='${fallbackSvg}';"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="absolute top-2.5 left-2.5">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-white/95 backdrop-blur-xs text-[11px] font-bold text-[#582419] shadow-xs">
+                      #${String(fruit.id).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div class="absolute top-2.5 right-2.5 shadow-xs rounded-full bg-white/95">
+                    ${statusControlHtml}
+                  </div>
+                </div>
+
+                <div class="p-4 sm:p-5 pb-0">
+                  <h3 class="font-serif text-lg font-bold text-[#441015] leading-snug">
+                    ${fruit.name}
+                  </h3>
+                  <p class="text-xs text-[#786F50] mt-1">${fruit.note}</p>
+                  <div class="mt-2.5 bg-[#F8EFEA] border border-[#967F59]/35 rounded-xl px-3 py-2">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#786F50]">
+                      Daily Tip &bull; Auto Rotates Daily
+                    </p>
+                    <p class="text-xs text-[#441015] mt-0.5 leading-snug">
+                      ${getActiveDailyTip(fruit)}
+                    </p>
+                  </div>
+                  ${inlineEditorHtml}
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-5 pt-3 mt-4 border-t border-[#C39583]/30 space-y-3">
+                <div class="flex flex-wrap gap-1.5">
+                  ${weightButtonsHtml}
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                  <div>
+                    <span class="text-[11px] text-[#967F59] block">Selected Price</span>
+                    <span class="font-serif text-lg font-bold text-[#441015]">₹${activeOpt.price}</span>
+                    <span class="text-xs text-[#786F50]">/ ${activeOpt.label}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    ${fruit.inStock ? "" : "disabled"}
+                    onclick="addToCart(${fruit.id})"
+                    class="px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                      fruit.inStock
+                        ? "bg-[#582419] hover:bg-[#441015] text-white shadow-xs cursor-pointer"
+                        : "bg-cream-100 text-[#967F59] cursor-not-allowed"
+                    }"
+                  >
+                    ${fruit.inStock ? "+ Add" : "Unavailable"}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderCart() {
+      const items = Object.values(cart);
+      const containerEl = document.getElementById("cartItemsContainer");
+      const badgeEl = document.getElementById("cartItemCountBadge");
+      const totalEl = document.getElementById("cartTotalAmount");
+      const clearBtnEl = document.getElementById("clearCartBtn");
+
+      const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = items.reduce((sum, item) => sum + item.qty * item.unitPrice, 0);
+
+      badgeEl.textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+      totalEl.textContent = `₹${totalAmount}`;
+      clearBtnEl.classList.toggle("hidden", items.length === 0);
+
+      if (items.length === 0) {
+        containerEl.innerHTML = `
+          <div class="text-center py-8 text-sm text-[#786F50]">
+            Your pickup list is empty.<br />
+            Select a weight and tap <strong class="text-[#582419]">+ Add</strong> on any in-stock fruit.
+          </div>
+        `;
+        return;
+      }
+
+      containerEl.innerHTML = items
+        .map(
+          (item) => `
+          <div class="flex items-center justify-between gap-2 bg-cream-50 border border-[#C39583]/60 rounded-xl p-3">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-[#441015] truncate">${item.name}</p>
+              <p class="text-xs text-[#786F50]">${item.optionLabel} &bull; ₹${item.unitPrice} each</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="updateCartQty('${item.key}', -1)"
+                class="w-7 h-7 rounded-lg bg-white border border-[#C39583] text-[#441015] font-bold text-sm hover:bg-cream-100 cursor-pointer"
+              >
+                -
+              </button>
+              <span class="w-5 text-center text-xs font-bold text-[#441015]">${item.qty}</span>
+              <button
+                type="button"
+                onclick="updateCartQty('${item.key}', 1)"
+                class="w-7 h-7 rounded-lg bg-[#582419] text-white font-bold text-sm hover:bg-[#441015] cursor-pointer"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function buildWhatsAppMessageText() {
+      const items = Object.values(cart);
+      const customerName = document.getElementById("customerNameInput").value.trim();
+      const header = "Hello *the fruit corner* { fresh fruit every day ),\nI would like to place a *Store Pickup* order:";
+
+      if (items.length === 0) {
+        return `${header}\n\nPlease share today's fresh fruit availability for store pickup at Shanmugapuram, Tiruvottiyur.`;
+      }
+
+      const lines = items.map(
+        (item, index) =>
+          `${index + 1}. ${item.name} (${item.optionLabel}) x ${item.qty} = ₹${item.qty * item.unitPrice}`
+      );
+      const totalAmount = items.reduce((sum, item) => sum + item.qty * item.unitPrice, 0);
+
+      return [
+        header,
+        customerName ? `\nCustomer: *${customerName}*` : "",
+        "\n*Selected Fruits:*",
+        ...lines,
+        `\n*Estimated Pickup Total:* ₹${totalAmount}`,
+        "*Mode:* Store Pickup Only (Shanmugapuram 7th St, Tiruvottiyur)"
+      ]
+        .filter(Boolean)
+        .join("\n");
+    }
+
+    function sendWhatsAppOrder(phoneWithCountryCode) {
+      const message = buildWhatsAppMessageText();
+      const url = `https://wa.me/${phoneWithCountryCode}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openDirectWhatsApp(phoneWithCountryCode) {
+      const message =
+        "Hello *the fruit corner* { fresh fruit every day ), I would like to check fresh fruit availability for Store Pickup at Tiruvottiyur.";
+      const url = `https://wa.me/${phoneWithCountryCode}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function copyOrderSummary() {
+      const text = buildWhatsAppMessageText();
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      showToast("Pickup list copied to clipboard");
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toastEl = document.getElementById("toastBanner");
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 2800);
+    }
+
+    // Initial render on page load
+    updateStoreStatusUI();
+    updateAdminUIState();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
